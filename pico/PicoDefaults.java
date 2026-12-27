@@ -1,5 +1,6 @@
 package org.ungoogled.chromium.picoxr;
 
+import android.app.Application;
 import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.content.Context;
@@ -18,6 +19,7 @@ public final class PicoDefaults extends ContentProvider {
         androidXr = context.getPackageManager().hasSystemFeature("android.software.xr.api.openxr");
         var prefs = PreferenceManager.getDefaultSharedPreferences(context);
         if (!prefs.contains(TABLET)) prefs.edit().putBoolean(TABLET, true).apply();
+        ShortcutWindow.install((Application) context.getApplicationContext());
         return true;
     }
 

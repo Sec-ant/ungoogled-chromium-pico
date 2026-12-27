@@ -28,7 +28,11 @@ fetch https://github.com/google/bundletool/releases/download/1.18.3/bundletool-a
 
 "$tools/aapt2" link --proto-format -I "$android" --manifest "$root/AndroidManifest.xml" -o overlay.apk
 unzip -p overlay.apk AndroidManifest.xml > overlay.xml
-javac --release 17 -encoding UTF-8 -cp "$android" -d app "$root/XrFeatureStatus.java" "$root/OpenInPico.java" "$root/PicoDefaults.java"
+javac --release 17 -encoding UTF-8 -cp "$android" -d app \
+    "$root/XrFeatureStatus.java" "$root/OpenInPico.java" "$root/PicoDefaults.java" \
+    "$root/MacShortcut.java" "$root/ShortcutWindow.java"
+javac --release 17 -cp "app:$android" -d tests "$root/tests/MacShortcutTest.java"
+java -cp "tests:app:$android" org.ungoogled.chromium.picoxr.MacShortcutTest
 jar cf pico.jar -C app .
 "$tools/d8" --release --min-api 29 --lib "$android" --output . pico.jar
 
